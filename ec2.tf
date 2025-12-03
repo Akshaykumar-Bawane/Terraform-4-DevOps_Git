@@ -8,7 +8,7 @@ resource "aws_default_vpc" "default" {
 }
 
 resource "aws_security_group" "my_security_group" {
-  name        = "automate-sg"
+  name        = "${var.env}-automate-sg"
   description = "This will add a Security Group"
   vpc_id      = aws_default_vpc.default.id
 
@@ -42,7 +42,8 @@ resource "aws_security_group" "my_security_group" {
   }
 
   tags = {
-    name = "automate-sg"
+    name = "${var.env}-automate-sg"
+    Environment = var.env
   }
 
 
@@ -51,7 +52,7 @@ resource "aws_security_group" "my_security_group" {
 resource "aws_instance" "my_instance" {
   for_each = tomap({
     new-automate-small = "t3.small"
-    new-automate-large = "t3.large"
+    new-automate-micro = "t3.micro"
     
   })
 
