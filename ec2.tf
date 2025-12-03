@@ -51,6 +51,7 @@ resource "aws_security_group" "my_security_group" {
 resource "aws_instance" "my_instance" {
   for_each = tomap({
     new-automate-small = "t3.small"
+    new-automate-large = "t3.large"
     
   })
 
