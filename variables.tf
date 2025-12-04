@@ -3,7 +3,7 @@ variable "ec2_instance_type" {
   type    = string
 }
 variable "ec2_default_root_storage_size" {
-  default = 14
+  default = 16
   type    = number
 }
 variable "ec2_ami_id" {
@@ -11,6 +11,6 @@ variable "ec2_ami_id" {
   type    = string
 }
 variable "env" {
-  default = "prd"
+  default = "staging"
   type    = string
 }

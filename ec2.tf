@@ -3,14 +3,10 @@ resource "aws_key_pair" "my_key" {
   public_key = file("terra-key-ec2.pub")
 }
 
-resource "aws_default_vpc" "default" {
-
-}
-
 resource "aws_security_group" "my_security_group" {
-  name        = "automate-sg"
+  name        = "${var.env}-automate-sg"
   description = "This will add a Security Group"
-  vpc_id      = aws_default_vpc.default.id
+  vpc_id      = module.vpc.vpc_id
 
   ingress {
     from_port   = 22
@@ -42,7 +38,7 @@ resource "aws_security_group" "my_security_group" {
   }
 
   tags = {
-    name = "automate-sg"
+    name = "${var.env}-automate-sg"
   }
 
 
@@ -50,7 +46,7 @@ resource "aws_security_group" "my_security_group" {
 
 resource "aws_instance" "my_instance" {
   for_each = tomap({
-    new-automate-small = "t3.small"
+    new-automate-micro = "t3.micro"
     
   })
 
@@ -58,6 +54,7 @@ resource "aws_instance" "my_instance" {
   depends_on = [aws_security_group.my_security_group, aws_key_pair.my_key]
 
   key_name        = aws_key_pair.my_key.key_name
+  subnet_id = module.vpc.public_subnets[0]
   security_groups = [aws_security_group.my_security_group.name]
   instance_type   = each.value
   ami             = var.ec2_ami_id
